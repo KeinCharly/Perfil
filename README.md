@@ -1,2 +1,2 @@
 # Perfil
-Crear y publicar una tarjetazo de Presentación
+Crear y Publicar una tarjeta de presentación.
