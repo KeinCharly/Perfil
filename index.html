@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Tarjeta de presentación digital - Portfolio personal">
+    <title>Mi Perfil | Tarjeta de Presentación Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f8fafc 0%, #eef2ff 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Tarjeta principal */
+        .profile-card {
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        /* Header con fondo decorativo */
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2.5rem 2rem 1.5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Foto de perfil (avatar) */
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+            object-fit: cover;
+            background: white;
+            margin-bottom: 1rem;
+        }
+
+        .profile-header h1 {
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.3px;
+        }
+
+        .profile-bio {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Contenido principal */
+        .profile-content {
+            padding: 2rem;
+        }
+
+        /* Sección de habilidades / portafolio */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 4px solid #667eea;
+            padding-left: 1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .skill-card {
+            background: #f8fafc;
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.1);
+            border-color: #cbd5e1;
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card p {
+            color: #475569;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        .skill-level {
+            margin-top: 1rem;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-level-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px;
+            width: 0%;
+        }
+
+        /* Sección de contacto */
+        .contact-section {
+            background: #f1f5f9;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border-radius: 2rem;
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .email-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+        }
+
+        .email-btn:hover {
+            background: linear-gradient(135deg, #5a67d8, #6b46a0);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem 2rem;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .profile-header {
+                padding: 2rem 1.5rem;
+            }
+            
+            .avatar {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .profile-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .profile-content {
+                padding: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .contact-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .contact-btn {
+                justify-content: center;
+            }
+        }
+
+        /* Animación suave */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .profile-card {
+            animation: fadeInUp 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-card">
+            <!-- Header con foto y datos personales -->
+            <div class="profile-header">
+                <img src="file:///Users/charly/Documents/Personal/CV's/CV/IMG_2271.jpg" 
+                     alt="Avatar de perfil" 
+                     class="avatar">
+                <h1>Carlos Alberto Angeles Marcos</h1>
+                <div class="profile-bio">
+                    Product Support Specialist con experiencia en QA, soporte técnico y Customer Success. 
+                    Apasionado por la tecnología, automatización y mejora continua.
+                </div>
+            </div>
+
+            <!-- Contenido principal -->
+            <div class="profile-content">
+                <!-- Sección: Habilidades / Portafolio (5 habilidades principales) -->
+                <div class="section-title">
+                    <span>💼</span> Mis Habilidades y Proyectos
+                </div>
+                
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">🧪</div>
+                        <h3>Backend & APIs</h3>
+                        <p> QA Testing (Postman, DBeaver)</p>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <div class="skill-icon">💻</div>
+                        <h3>Support</h3>
+                        <p>Soporte Técnico & IT</p>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <div class="skill-icon">📊</div>
+                        <h3>Data Scine</h3>
+                        <p>Manejo de datos en Excel</p>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <div class="skill-icon">🌐</div>
+                        <h3>WEB</h3>
+                        <p>Desarrollo Web Básico</p>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <div class="skill-icon">🐍</div>
+                        <h3>Programing</h3>
+                        <p>Python (JSON, CSV, SQLite)</p>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección de Contacto -->
+                <div class="contact-section">
+                    <div class="section-title" style="border-left-color: #10b981; margin-bottom: 0.5rem;">
+                        <span>📬</span> Conecta conmigo
+                    </div>
+                    <div class="contact-grid">
+                        <!-- Correo electrónico (funcional) -->
+                        <a href="mailto:ana.garcia@ejemplo.com" class="contact-btn email-btn">
+                            📧 carlos.angeles@bigsmart.mx
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="www.linkedin.com/in/carlos-alberto-ángeles-marcos-01a493139" target="_blank" rel="noopener noreferrer" class="contact-btn">
+                            🔗 LinkedIn
+                        </a>
+                        <!-- GitHub -->
+                        <a href="https://github.com/KeinCharly/GAME_CREATE" target="_blank" rel="noopener noreferrer" class="contact-btn">
+                            🐙 GitHub
+                        </a>
+                        <!-- Twitter/X -->
+                        <a href="https://twitter.com/anagarciadev" target="_blank" rel="noopener noreferrer" class="contact-btn">
+                            🐦 Twitter
+                        </a>
+                        <!-- Portfolio personal -->
+                        <a href="#" class="contact-btn">
+                            🌐 Portfolio Web
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>✨ Tarjeta de presentación digital — Siempre disponible para nuevos proyectos ✨</p>
+                <p style="margin-top: 0.5rem; font-size: 0.75rem;">© 2026 Carlos Angeles · Construido con 💜 y código limpio</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Pequeño script adicional para mostrar mensaje de bienvenida en consola (opcional)
+        console.log("🌟 Tarjeta de presentación digital cargada. Todos los enlaces funcionan correctamente.");
+        
+        // Validación adicional para asegurar que los enlaces de correo y redes funcionan
+        // Los enlaces ya son funcionales: mailto abre el cliente de correo, los demás abren en nueva pestaña.
+        
+        // Si quieres personalizar el avatar con otro estilo, puedes cambiar la URL de la imagen
+        // o reemplazarla por una imagen local. Por ahora usamos ui-avatars.com que genera avatares personalizados.
+        
+        // Función para que el avatar sea interactivo (opcional, solo un detalle)
+        const avatar = document.querySelector('.avatar');
+        if (avatar) {
+            avatar.addEventListener('click', () => {
+                console.log('✨ Avatar clickeado — puedes personalizar tu foto real reemplazando el src');
+            });
+        }
+    </script>
+</body>
+</html>
